@@ -1,0 +1,7 @@
+{
+  "name": "SkyCloud",
+  "description": "Sky-blue and cloud-white visual theme for Pterodactyl Panel frontend source.",
+  "themeVersion": "1.0.0",
+  "target": "Pterodactyl frontend source (React 16 / styled-components / Tailwind utility classes)",
+  "scope": "Visual CSS overrides and logo asset only"
+}
