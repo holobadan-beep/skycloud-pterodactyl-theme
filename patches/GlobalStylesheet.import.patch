@@ -1,0 +1,5 @@
+--- a/resources/scripts/assets/css/GlobalStylesheet.ts
++++ b/resources/scripts/assets/css/GlobalStylesheet.ts
+@@
+ import font from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2';
++import './skycloud.css';
