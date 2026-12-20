@@ -1,0 +1,104 @@
+/* SkyCloud theme — visual overrides only. No application logic is changed. */
+:root {
+  color-scheme: light;
+  --sc-ink: #16324f;
+  --sc-muted: #6f849b;
+  --sc-blue: #2589e8;
+  --sc-blue-strong: #1269c7;
+  --sc-sky: #eaf6ff;
+  --sc-cloud: #f7fbff;
+  --sc-line: #dceaf5;
+  --sc-card: #ffffff;
+  --sc-shadow: 0 14px 40px rgba(31, 91, 139, .08);
+}
+html { background: var(--sc-cloud); }
+body {
+  background: radial-gradient(ellipse at 12% 0%, #e4f4ff 0, transparent 38%),
+              linear-gradient(180deg, #f6fbff 0%, #edf6fd 100%) !important;
+  color: var(--sc-ink) !important;
+  letter-spacing: .005em;
+}
+body, button, input, textarea, select { font-family: Inter, "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; }
+h1,h2,h3,h4,h5,h6 { color: var(--sc-ink); letter-spacing: -.025em; }
+p { color: #526b83; }
+a { transition: color .18s ease, background-color .18s ease, border-color .18s ease; }
+::selection { background: #bfe4ff; color: #12385b; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #bdd9ef; border: 2px solid transparent; border-radius: 20px; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+#app, #root { min-height: 100vh; }
+nav, header { border-color: var(--sc-line); }
+.bg-neutral-800, .bg-neutral-900 { background-color: #f4f9fd !important; }
+.bg-neutral-700 { background-color: #eaf3fa !important; }
+.bg-neutral-600 { background-color: #dceaf5 !important; }
+.text-neutral-100, .text-neutral-200, .text-neutral-300 { color: var(--sc-ink) !important; }
+.text-neutral-400, .text-neutral-500 { color: var(--sc-muted) !important; }
+.border-neutral-700, .border-neutral-800, .border-neutral-600 { border-color: var(--sc-line) !important; }
+.shadow-md, .shadow-lg, .shadow-xl { box-shadow: var(--sc-shadow) !important; }
+.rounded, .rounded-md, .rounded-lg, .rounded-xl { border-radius: 14px; }
+button, [role="button"], input, select, textarea { transition: box-shadow .18s ease, border-color .18s ease, background-color .18s ease, transform .18s ease; }
+input, select, textarea {
+  border: 1px solid #d5e5f2 !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  color: var(--sc-ink) !important;
+}
+input:focus, select:focus, textarea:focus { border-color: #65b6f3 !important; box-shadow: 0 0 0 3px rgba(37,137,232,.13) !important; }
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 3px solid rgba(37,137,232,.35) !important; outline-offset: 2px; }
+button.bg-blue-600, button.bg-primary-500, a.bg-blue-600,
+button[class*="bg-cyan-"], button[class*="bg-primary-"] {
+  background: linear-gradient(135deg, #45a9f5, #1876d2) !important;
+  border: 0 !important; border-radius: 11px !important;
+  box-shadow: 0 7px 18px rgba(37,137,232,.19);
+}
+button.bg-blue-600:hover, button[class*="bg-cyan-"]:hover, button[class*="bg-primary-"]:hover { filter: brightness(1.04); transform: translateY(-1px); }
+table { border-collapse: separate; border-spacing: 0; }
+thead th { color: #59748d !important; background: #f1f8fd; }
+tbody tr:hover { background: #f3f9fe !important; }
+#logo a { color: #176fbd !important; font-weight: 750; letter-spacing: -.04em; }
+.w-full.bg-neutral-900, .bg-neutral-900.shadow-md {
+  background: rgba(255,255,255,.9) !important; border-bottom: 1px solid var(--sc-line);
+  box-shadow: 0 5px 22px rgba(36,91,132,.06) !important; backdrop-filter: blur(16px);
+}
+.navigation-link, nav a, nav button { color: #52718e; }
+.navigation-link:hover, nav a:hover, nav button:hover { color: var(--sc-blue-strong); }
+/* Login/recovery: preserve the existing form, routes and handlers. */
+form:has(img[src*="pterodactyl.svg"]) {
+  max-width: 760px; margin-inline: auto !important;
+}
+form:has(img[src*="pterodactyl.svg"]) > div {
+  align-items: center; gap: 2rem; padding: clamp(1.5rem, 4vw, 3rem) !important;
+  background: rgba(255,255,255,.94) !important; border: 1px solid #e0edf7;
+  border-radius: 24px !important; box-shadow: 0 24px 70px rgba(26,91,143,.13) !important;
+}
+form:has(img[src*="pterodactyl.svg"]) img[src*="pterodactyl.svg"] {
+  content: url("/assets/skycloud/skycloud-mark.svg");
+  width: min(100%, 220px) !important; max-height: 190px; object-fit: contain;
+}
+form:has(img[src*="pterodactyl.svg"]) label { color: #385875 !important; font-weight: 600; }
+form:has(img[src*="pterodactyl.svg"]) input { min-height: 46px; }
+form:has(img[src*="pterodactyl.svg"]) button[type="submit"] { min-height: 48px; width: 100%; border-radius: 12px !important; }
+form:has(img[src*="pterodactyl.svg"]) ~ p { color: #8297aa !important; }
+form:has(img[src*="pterodactyl.svg"]) ~ p a { color: #4b8ec8 !important; }
+[class*="ServerRow"], [class*="server-row"] {
+  border: 1px solid var(--sc-line) !important; border-radius: 16px !important;
+  background: rgba(255,255,255,.92) !important; box-shadow: 0 6px 22px rgba(31,91,139,.045);
+}
+[class*="ServerRow"]:hover, [class*="server-row"]:hover {
+  border-color: #b7d9f3 !important; box-shadow: 0 12px 28px rgba(31,91,139,.09);
+}
+pre, .xterm, .CodeMirror, [class*="console"] { border-radius: 12px; }
+.xterm, .CodeMirror, pre { border: 1px solid #d9e8f4; }
+[role="tablist"] { border-color: var(--sc-line) !important; }
+[role="tab"][aria-selected="true"] { color: var(--sc-blue-strong) !important; border-color: var(--sc-blue) !important; }
+hr { border-color: var(--sc-line) !important; }
+[role="dialog"], [role="menu"], [data-headlessui-state*="open"] { border-color: var(--sc-line); box-shadow: 0 22px 60px rgba(24,67,103,.16); }
+[class*="FlashMessage"], [role="alert"] { border-radius: 12px; }
+@media (max-width: 767px) {
+  form:has(img[src*="pterodactyl.svg"]) > div { flex-direction: column; gap: 1.25rem; }
+  form:has(img[src*="pterodactyl.svg"]) img[src*="pterodactyl.svg"] { width: 145px !important; max-height: 120px; }
+  #logo a { font-size: 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
