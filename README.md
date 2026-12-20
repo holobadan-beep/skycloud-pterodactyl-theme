@@ -1,40 +1,44 @@
 # SkyCloud — Pterodactyl visual theme
 
-A light, sky-blue and cloud-white visual skin for the Pterodactyl Panel frontend source supplied for this project. It restyles the login/recovery screens, navigation, dashboard/server rows, common form controls, tables, dialogs and admin surfaces while leaving application components and API logic intact.
+SkyCloud is a sky-blue / cloud-white visual theme for the Pterodactyl frontend source structure provided for this project. It styles the login/recovery screen, navigation, dashboard/server rows, common controls, tables, dialogs and admin surfaces. It does not replace application components or backend logic.
 
-## Compatibility
+## One-command installer (Bash)
 
-This package targets the supplied Pterodactyl frontend source structure (React 16, styled-components, twin.macro and Tailwind utility classes). It is **not** a Pterodactyl v2 `theme.json`/`tokens.css` drop-in theme. A CSS import and frontend rebuild are required. Confirm the installed panel has the same frontend structure before applying it.
+Run this on the Pterodactyl **panel server** as root. Replace the path if your panel source is not in `/var/www/pterodactyl`:
 
-## Installation
+```bash
+curl -fsSL https://raw.githubusercontent.com/holobadan-beep/skycloud-pterodactyl-theme/main/install.sh | sudo bash -s -- /var/www/pterodactyl
+```
 
-1. Back up the panel and its current frontend assets. Prefer testing on a staging copy first.
-2. Copy `skycloud.css` to `resources/scripts/assets/css/skycloud.css`.
-3. Copy `assets/skycloud-mark.svg` to `public/assets/skycloud/skycloud-mark.svg` (create the directory if needed).
-4. Open `resources/scripts/assets/css/GlobalStylesheet.ts` and add this import with the other imports:
+The installer:
+- checks that the target is the supported Pterodactyl frontend source structure;
+- backs up `GlobalStylesheet.ts` and any existing SkyCloud files under `/root/skycloud-backup-TIMESTAMP`;
+- downloads the CSS and logo from this repository;
+- adds one CSS import to `GlobalStylesheet.ts` (without duplicating it);
+- runs `yarn run build:production` automatically.
 
-   ```ts
-   import './skycloud.css';
-   ```
+To install files but skip the frontend build:
 
-5. Rebuild the frontend using the build procedure documented for your exact installed Pterodactyl version. Do not replace backend files or alter authentication/API components.
-6. Clear browser cache and verify login, password recovery, dashboard, console, files, databases, schedules, backups, account settings and admin pages.
+```bash
+curl -fsSL https://raw.githubusercontent.com/holobadan-beep/skycloud-pterodactyl-theme/main/install.sh | sudo bash -s -- /var/www/pterodactyl --no-build
+```
 
-## Safety notes
+Then, from the panel source directory, run:
 
-- The stylesheet and SVG do not change React handlers, routes, API requests, permissions, authentication or server operations.
-- The login logo is visually swapped using a CSS `content` override on the existing Pterodactyl logo image. The original login form and its Formik/reCAPTCHA flow remain untouched.
-- The login-specific layout uses the modern CSS `:has()` selector. Older browsers may retain the original login layout while still receiving global styling.
-- This is a visual override, not a guarantee that every third-party addon or custom admin page has bespoke styling.
-- Test on staging first. Never overwrite the panel source with a full upstream archive just to apply a theme.
+```bash
+yarn run build:production
+```
+
+## Requirements and compatibility
+
+This installer targets the source structure supplied for this project: `resources/scripts/assets/css/GlobalStylesheet.ts`, a `package.json` named `pterodactyl-panel`, Node.js 22+, Yarn, and installed `node_modules`. It is **not** a Pterodactyl v2 `theme.json`/`tokens.css` theme installer. The `theme.json` file in this repository is metadata only.
+
+If the script reports that the source structure is unsupported, stop. Do not force the install on a different panel version. The script deliberately checks before editing.
 
 ## Rollback
 
-Remove `import './skycloud.css';`, delete the copied CSS and SVG files, then rebuild the frontend. No database migration is involved.
+Use the backup path printed by the installer. Restore the backed-up `GlobalStylesheet.ts` and any prior `skycloud.css` / logo file, then rebuild the frontend. If this was a first-time install, remove the added import and the two installed SkyCloud assets, then rebuild.
 
-## Files
+## Safety
 
-- `skycloud.css` — visual overrides
-- `assets/skycloud-mark.svg` — custom SkyCloud login mark
-- `assets/favicon.svg` — SVG brand asset for optional favicon integration
-- `patches/GlobalStylesheet.import.patch` — minimal import patch
+The installer only copies CSS/SVG assets and inserts a CSS import. It does not edit PHP, database schema, routes, React component logic, authentication handlers, API endpoints, permissions, server data or Wings. Always test on a staging copy and keep a current panel backup before rebuilding.
